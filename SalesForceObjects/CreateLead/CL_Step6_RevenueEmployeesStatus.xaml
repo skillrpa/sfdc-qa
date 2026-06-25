@@ -1,0 +1,99 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="CL_Step6_RevenueEmployeesStatus" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:utad="clr-namespace:UiPath.Testing.Activities.TestData;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>CL_Step6_RevenueEmployeesStatus_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="12">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="17">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="TC-01-01 Step 6: Enter Annual Revenue and No. of Employees (randomly generated), and confirm Status = 'Open - Not Contacted'.&#xA;- Annual Revenue and No. of Employees are random numbers (Generate Random Number).&#xA;- Status: the New Lead form already defaults the Status combobox to 'Open - Not Contacted', so no selection is needed; the current value is read back via Get Attribute and verified (ContinueOnFailure=True).&#xA;NOTE: The 'no .slds-has-error element present' check is skipped - that error element is not captured in the Object Repository." DisplayName="CL Step 6 - Revenue, Employees, Status" sap:VirtualizedContainerService.HintSize="640,1200" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Decimal" sap2010:Annotation.AnnotationText="Randomly generated Annual Revenue value." Name="AnnualRevenue" />
+      <Variable x:TypeArguments="x:Decimal" sap2010:Annotation.AnnotationText="Randomly generated No. of Employees value." Name="EmployeeCount" />
+      <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Status combobox value read back for verification (expected 'Open - Not Contacted')." Name="StatusValue" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Step 6 Start" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;TC-01-01 Step 6: Entering Annual Revenue, No. of Employees; confirming Status...&quot;]" />
+    <utad:RandomNumber Decimals="[0]" DisplayName="Generate Annual Revenue" Max="[10000000]" Min="[100000]" Output="[AnnualRevenue]" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="RandomNumber_1" />
+    <utad:RandomNumber Decimals="[0]" DisplayName="Generate No. of Employees" Max="[5000]" Min="[1]" Output="[EmployeeCount]" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="RandomNumber_2" />
+    <uix:NApplicationCard CloseMode="Never" DisplayName="Use Application/Browser - New Lead (Attach)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="600,800" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Never" ScopeGuid="66000000-0000-0000-0000-000000000006" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do - Revenue, Employees, confirm Status" sap:VirtualizedContainerService.HintSize="460,640" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <uix:NTypeInto ActivateBefore="True" DisplayName="Type Annual Revenue" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="66000000-0000-0000-0000-000000000006" Text="[AnnualRevenue.ToString]">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="542, 862, 403, 32" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexWorkspace/lafPageHost/oneRecordActionWrapper/oneRecordActionFlexipageWrapper/auraIf/auraIf/recordsLwcDetailPanelWrapper/auraIf/recordsModalLwcDetailPanelWrapper' tag='RECORDS-MODAL-LWC-DETAIL-PANEL-WRAPPER' matching:sfl-path='fuzzy' fuzzylevel:sfl-path='0.0' /&gt;&lt;webctrl aria-role='spinbutton' tag='INPUT' type='text' class='slds-input' aaname='Annual Revenue' matching:aria-role='fuzzy' fuzzylevel:aria-role='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="66000000-0000-0000-0000-0000000000e1" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" DisplayName="Type No. of Employees" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="66000000-0000-0000-0000-000000000006" Text="[EmployeeCount.ToString]">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="977, 826, 402, 32" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexWorkspace/lafPageHost/oneRecordActionWrapper/oneRecordActionFlexipageWrapper/auraIf/auraIf/recordsLwcDetailPanelWrapper/auraIf/recordsModalLwcDetailPanelWrapper' tag='RECORDS-MODAL-LWC-DETAIL-PANEL-WRAPPER' matching:sfl-path='fuzzy' fuzzylevel:sfl-path='0.0' /&gt;&lt;webctrl aaname='No. of Employees' aria-role='spinbutton' tag='INPUT' type='text' class='slds-input' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:aria-role='fuzzy' fuzzylevel:aria-role='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="66000000-0000-0000-0000-0000000000e2" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NGetAttributeGeneric x:TypeArguments="x:String" Attribute="aaname" DisplayName="Get Status value" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NGetAttributeGeneric_1" ScopeIdentifier="66000000-0000-0000-0000-000000000006" Version="V5">
+              <uix:NGetAttributeGeneric.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="977, 698, 402, 32" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexWorkspace/lafPageHost/oneRecordActionWrapper/oneRecordActionFlexipageWrapper/auraIf/auraIf/recordsLwcDetailPanelWrapper/auraIf/recordsModalLwcDetailPanelWrapper' tag='RECORDS-MODAL-LWC-DETAIL-PANEL-WRAPPER' matching:sfl-path='fuzzy' fuzzylevel:sfl-path='0.0' /&gt;&lt;webctrl aria-label='Lead Status' tag='BUTTON' type='button' class='slds-combobox__input slds-input_faux fix-slds-input_faux slds-combobox__input-value' aaname='Open - Not Contacted' matching:aria-label='fuzzy' fuzzylevel:aria-label='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="66000000-0000-0000-0000-0000000000e3" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NGetAttributeGeneric.Target>
+              <uix:NGetAttributeGeneric.Result>
+                <OutArgument x:TypeArguments="x:String">[StatusValue]</OutArgument>
+              </uix:NGetAttributeGeneric.Result>
+            </uix:NGetAttributeGeneric>
+            <uta:VerifyExpression KeepScreenshots="{x:Null}" Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="Status should be 'Open - Not Contacted'" ContinueOnFailure="True" DisplayName="Verify Status Value" Expression="[StatusValue = &quot;Open - Not Contacted&quot;]" sap:VirtualizedContainerService.HintSize="460,150" sap2010:WorkflowViewState.IdRef="VerifyExpression_1" OutputMessageFormat="Status verification. Result: {Result}." TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="False" />
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" Selector="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:LogMessage DisplayName="Log Step 6 Outcome" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Step 6 done. Revenue=&quot; &amp; AnnualRevenue.ToString &amp; &quot;; Employees=&quot; &amp; EmployeeCount.ToString &amp; &quot;; Status=&quot; &amp; StatusValue]" />
+  </Sequence>
+</Activity>

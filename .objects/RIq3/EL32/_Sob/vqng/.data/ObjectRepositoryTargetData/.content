@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="3qod7fihzkKYdxCLk4vD9w" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="https://orgfarm-d5a78d5aed-dev-ed.develop.my.salesforce.com/" DesignTimeRectangle="319, 393, 338, 30" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl id='error' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl id='error' tag='DIV' type='' class='loginError' /&gt;" Guid="5a0a3566-e8b6-48f6-9794-5b706262fff9" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Login | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V4" Visibility="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="b63bc13f822ce6e26754bc2f76d7ecc7.png" xmlns="">0QFZfXc0oT0m2adlSN-k5WQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">None</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

@@ -1,0 +1,141 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="CL_Step5_CorrectPhoneEmailSourceRating" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:utad="clr-namespace:UiPath.Testing.Activities.TestData;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>CL_Step5_CorrectPhoneEmailSourceRating_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="12">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="17">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="TC-01-01 Step 5: Correct the Phone, add Email, and set Source=Web and Rating=Hot.&#xA;- Phone is cleared and re-typed with a randomly generated, validly formatted number (+1-AAA-PPP-LLLL).&#xA;- Email is a randomly generated address.&#xA;- Lead Source and Rating are SLDS comboboxes: the captured combobox button is clicked to open the list, then the option (Web / Hot) is clicked. The option items are NOT in the Object Repository, so those two clicks are placeholders marked 'TODO Indicate' - open in Studio and Indicate the Web and Hot options.&#xA;- Verification: the Phone field 'value' attribute is read back and compared to the typed number (ContinueOnFailure=True; Salesforce may reformat). The 'no errors' check is skipped (error element not captured)." DisplayName="CL Step 5 - Correct Phone, Email, Source, Rating" sap:VirtualizedContainerService.HintSize="640,1400" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Decimal" sap2010:Annotation.AnnotationText="Random phone area code (200-999)." Name="PhoneArea" />
+      <Variable x:TypeArguments="x:Decimal" sap2010:Annotation.AnnotationText="Random phone prefix (200-999)." Name="PhonePrefix" />
+      <Variable x:TypeArguments="x:Decimal" sap2010:Annotation.AnnotationText="Random phone line number (1000-9999)." Name="PhoneLine" />
+      <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Randomly generated, validly formatted phone number (+1-AAA-PPP-LLLL)." Name="RandomPhone" />
+      <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Random local-part base for the email address." Name="EmailBase" />
+      <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Randomly generated email address." Name="RandomEmail" />
+      <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Phone field 'value' attribute read back after typing, for verification." Name="PhoneValue" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Step 5 Start" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;TC-01-01 Step 5: Correcting Phone, adding Email, setting Source=Web, Rating=Hot...&quot;]" />
+    <utad:RandomNumber Decimals="[0]" DisplayName="Generate Phone Area Code" Max="[999]" Min="[200]" Output="[PhoneArea]" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="RandomNumber_1" />
+    <utad:RandomNumber Decimals="[0]" DisplayName="Generate Phone Prefix" Max="[999]" Min="[200]" Output="[PhonePrefix]" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="RandomNumber_2" />
+    <utad:RandomNumber Decimals="[0]" DisplayName="Generate Phone Line Number" Max="[9999]" Min="[1000]" Output="[PhoneLine]" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="RandomNumber_3" />
+    <Assign DisplayName="Build Phone Number" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[RandomPhone]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["+1-" &amp; PhoneArea.ToString &amp; "-" &amp; PhonePrefix.ToString &amp; "-" &amp; PhoneLine.ToString]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <utad:RandomString Case="LowerCase" DisplayName="Generate Email Base" Length="[10]" Output="[EmailBase]" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="RandomString_1" />
+    <Assign DisplayName="Build Email Address" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[RandomEmail]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[EmailBase &amp; "@example.com"]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <uix:NApplicationCard CloseMode="Never" DisplayName="Use Application/Browser - New Lead (Attach)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="600,900" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Never" ScopeGuid="55000000-0000-0000-0000-000000000005" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do - Correct phone, email, source, rating" sap:VirtualizedContainerService.HintSize="460,760" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <uix:NTypeInto ActivateBefore="True" DisplayName="Type Phone (corrected)" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="55000000-0000-0000-0000-000000000005" Text="[RandomPhone]">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="977, 435, 402, 32" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexWorkspace/lafPageHost/oneRecordActionWrapper/oneRecordActionFlexipageWrapper/auraIf/auraIf/recordsLwcDetailPanelWrapper/auraIf/recordsModalLwcDetailPanelWrapper' tag='RECORDS-MODAL-LWC-DETAIL-PANEL-WRAPPER' matching:sfl-path='fuzzy' fuzzylevel:sfl-path='0.0' /&gt;&lt;webctrl tag='INPUT' type='text' class='slds-input' aaname='Phone' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="55000000-0000-0000-0000-0000000000d1" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" DisplayName="Type Email" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="55000000-0000-0000-0000-000000000005" Text="[RandomEmail]">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="977, 770, 402, 32" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexWorkspace/lafPageHost/oneRecordActionWrapper/oneRecordActionFlexipageWrapper/auraIf/auraIf/recordsLwcDetailPanelWrapper/auraIf/recordsModalLwcDetailPanelWrapper' tag='RECORDS-MODAL-LWC-DETAIL-PANEL-WRAPPER' matching:sfl-path='fuzzy' fuzzylevel:sfl-path='0.0' /&gt;&lt;webctrl aaname='Email' tag='INPUT' type='text' class='slds-input' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="55000000-0000-0000-0000-0000000000d2" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Open Lead Source combobox" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="55000000-0000-0000-0000-000000000005">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="542, 634, 403, 32" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexWorkspace/lafPageHost/oneRecordActionWrapper/oneRecordActionFlexipageWrapper/auraIf/auraIf/recordsLwcDetailPanelWrapper/auraIf/recordsModalLwcDetailPanelWrapper' tag='RECORDS-MODAL-LWC-DETAIL-PANEL-WRAPPER' matching:sfl-path='fuzzy' fuzzylevel:sfl-path='0.0' /&gt;&lt;webctrl aria-label='Lead Source' tag='BUTTON' type='button' class='slds-combobox__input slds-input_faux fix-slds-input_faux slds-combobox__input-value' aaname='--None--' matching:aria-label='fuzzy' fuzzylevel:aria-label='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="55000000-0000-0000-0000-0000000000d3" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="TODO Indicate - Click 'Web' option (Lead Source)" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="55000000-0000-0000-0000-000000000005">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Web' tag='SPAN' /&gt;" Guid="55000000-0000-0000-0000-0000000000d6" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Open Rating combobox" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_3" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="55000000-0000-0000-0000-000000000005">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="977, 762, 402, 32" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexWorkspace/lafPageHost/oneRecordActionWrapper/oneRecordActionFlexipageWrapper/auraIf/auraIf/recordsLwcDetailPanelWrapper/auraIf/recordsModalLwcDetailPanelWrapper' tag='RECORDS-MODAL-LWC-DETAIL-PANEL-WRAPPER' matching:sfl-path='fuzzy' fuzzylevel:sfl-path='0.0' /&gt;&lt;webctrl aria-label='Rating' tag='BUTTON' type='button' class='slds-combobox__input slds-input_faux fix-slds-input_faux slds-combobox__input-value' aaname='--None--' matching:aria-label='fuzzy' fuzzylevel:aria-label='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="55000000-0000-0000-0000-0000000000d4" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="TODO Indicate - Click 'Hot' option (Rating)" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_4" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="55000000-0000-0000-0000-000000000005">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Hot' tag='SPAN' /&gt;" Guid="55000000-0000-0000-0000-0000000000d7" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NGetAttributeGeneric x:TypeArguments="x:String" Attribute="value" DisplayName="Get Phone value attribute" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NGetAttributeGeneric_1" ScopeIdentifier="55000000-0000-0000-0000-000000000005" Version="V5">
+              <uix:NGetAttributeGeneric.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="977, 435, 402, 32" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexWorkspace/lafPageHost/oneRecordActionWrapper/oneRecordActionFlexipageWrapper/auraIf/auraIf/recordsLwcDetailPanelWrapper/auraIf/recordsModalLwcDetailPanelWrapper' tag='RECORDS-MODAL-LWC-DETAIL-PANEL-WRAPPER' matching:sfl-path='fuzzy' fuzzylevel:sfl-path='0.0' /&gt;&lt;webctrl tag='INPUT' type='text' class='slds-input' aaname='Phone' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="55000000-0000-0000-0000-0000000000d5" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NGetAttributeGeneric.Target>
+              <uix:NGetAttributeGeneric.Result>
+                <OutArgument x:TypeArguments="x:String">[PhoneValue]</OutArgument>
+              </uix:NGetAttributeGeneric.Result>
+            </uix:NGetAttributeGeneric>
+            <uta:VerifyExpression KeepScreenshots="{x:Null}" Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="Phone field should hold the corrected number" ContinueOnFailure="True" DisplayName="Verify Phone Value" Expression="[PhoneValue = RandomPhone]" sap:VirtualizedContainerService.HintSize="460,150" sap2010:WorkflowViewState.IdRef="VerifyExpression_1" OutputMessageFormat="Phone value verification. Result: {Result}." TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="False" />
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" Selector="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:LogMessage DisplayName="Log Step 5 Outcome" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Step 5 done. Typed phone=&quot; &amp; RandomPhone &amp; &quot;; read-back=&quot; &amp; PhoneValue &amp; &quot;; email=&quot; &amp; RandomEmail]" />
+  </Sequence>
+</Activity>

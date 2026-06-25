@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="HmIWMHlHakuyxKW9DBsOGw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="https://orgfarm-d5a78d5aed-dev-ed.develop.my.salesforce.com/" DesignTimeRectangle="319, 607, 338, 43" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;webctrl id='Login' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='Login' tag='INPUT' type='submit' class='button r4 wide primary' aaname='Log In' check:text='Log In' /&gt;" Guid="486d16d5-c367-4bd5-bba6-2cc422ceaba9" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Login | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V4" Visibility="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="bd639359405df7ada76743fc48ba8e96.png" xmlns="">04YbCKEOIsUS9j6z52O2lTg</imageRef>
+    </TargetAnchorable>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

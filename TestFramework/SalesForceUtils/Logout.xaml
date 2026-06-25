@@ -1,0 +1,113 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Logout" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="IN: The Config (Assets) dictionary built by InitAllAssets in SetUp. The Salesforce base URL is read by key (SalesForceBaseUrl) and passed to the Attach Browser - nothing hardcoded." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property sap2010:Annotation.AnnotationText="OUT: True when the Salesforce login screen is detected after logout (Username field visible); False otherwise. Also asserted via Verify Expression (ContinueOnFailure=True so TearDown cleanup still runs)." Name="out_LogoutSuccessful" Type="OutArgument(x:Boolean)" />
+    <x:Property sap2010:Annotation.AnnotationText="OUT: Human-readable logout outcome message." Name="out_LogoutMessage" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Logout_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="22">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="32">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Logs out of Salesforce through the UI using Object Repository targets.&#xA;1. Attach to the running Salesforce browser (Home screen) - base URL passed directly, not from Config.&#xA;2. Click the Profile Icon to open the user menu, then click Log Out.&#xA;3. Validate the logout by waiting for the Salesforce Login screen (Username field) to appear - kept INSIDE the Use Application/Browser container, before the browser is closed.&#xA;4. The container closes the browser (CloseMode=Always); Verify Expression records the logout outcome with ContinueOnFailure=True so TearDown cleanup always proceeds." DisplayName="Logout From Salesforce" sap:VirtualizedContainerService.HintSize="640,1200" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" sap2010:Annotation.AnnotationText="True when the Salesforce login screen (Username field) is visible after logout (logout-success indicator)." Name="LoginScreenVisible" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Logout Start" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Starting Salesforce logout...&quot;]" />
+    <uix:NApplicationCard CloseMode="Always" DisplayName="Use Application/Browser - Salesforce (Attach)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="600,700" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Never" ScopeGuid="44444444-4444-4444-4444-444444444444" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do - Log out and verify login screen" sap:VirtualizedContainerService.HintSize="460,560" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Profile Icon" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="44444444-4444-4444-4444-444444444444">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="1876, 152, 32, 30" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/oneHeader:header/oneUserProfileCardTrigger:userProfileCardTrigger/auraIf/forceSocialPhoto:profileIcon/forceEntityIcon/uiImage/auraHtml:body' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/oneHeader:header/oneUserProfileCardTrigger:userProfileCardTrigger/auraIf/forceSocialPhoto:profileIcon/forceEntityIcon/uiImage/auraHtml:body' tag='SPAN' type='' class='uiImage' aaname='' /&gt;" Guid="a1111111-2222-3333-4444-555555555551" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Recently Viewed | Accounts | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V4" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Log Out" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="44444444-4444-4444-4444-444444444444">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="1687, 318, 47, 17" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl sfl-path='uiPanelManager2/uiPanel/oneUserProfileCard/uiOutputURL:logout/auraHtml:link' tag='A' /&gt;" Guid="a1111111-2222-3333-4444-555555555552" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Recently Viewed | Accounts | Salesforce' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NCheckState CheckVisibility="True" DisplayName="Check App State - Login Screen Visible" Exists="[LoginScreenVisible]" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="44444444-4444-4444-4444-444444444444" Timeout="30">
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="319, 466, 338, 43" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='username' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='username' tag='INPUT' type='email' class='input r4 wide mb16 mt8 username' aaname='Username' /&gt;" Guid="a1111111-2222-3333-4444-555555555553" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Login | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V4" />
+              </uix:NCheckState.Target>
+            </uix:NCheckState>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" Selector="&lt;html app='chrome.exe' title='Recently Viewed | Accounts | Salesforce' /&gt;" Url="[in_Config(&quot;SalesForceBaseUrl&quot;).ToString]" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <Assign DisplayName="Assign out_LogoutSuccessful" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_LogoutSuccessful]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[LoginScreenVisible]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign out_LogoutMessage" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_LogoutMessage]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(LoginScreenVisible, "Logout successful - Salesforce login screen detected.", "Logout verification failed - login screen not detected after logout.")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log Logout Outcome" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[out_LogoutMessage]" />
+    <uta:VerifyExpression KeepScreenshots="{x:Null}" Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="Salesforce logout should succeed (Login screen visible)" ContinueOnFailure="True" DisplayName="Verify Logout Succeeded" Expression="[LoginScreenVisible]" sap:VirtualizedContainerService.HintSize="600,150" sap2010:WorkflowViewState.IdRef="VerifyExpression_1" OutputMessageFormat="Salesforce logout verification. Result: {Result}." TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="False" />
+  </Sequence>
+</Activity>

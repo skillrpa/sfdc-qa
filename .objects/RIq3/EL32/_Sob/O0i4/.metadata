@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Username",
+  "Description": "Username input field on the Salesforce login page (webctrl id='username'). Receives the Salesforce username read from the SalesForceCredentials asset.",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "O0i4Ohsr-E6kfAM4gaedeg",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/O0i4Ohsr-E6kfAM4gaedeg",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/_Sob-fdITUme-WpY1qAXWA",
+  "Created": "2026-06-24T19:44:24.8387437Z",
+  "Updated": "2026-06-24T19:44:24.8387437Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

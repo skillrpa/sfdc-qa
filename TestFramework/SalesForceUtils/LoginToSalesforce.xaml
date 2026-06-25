@@ -1,0 +1,195 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="LoginToSalesforce" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uta="clr-namespace:UiPath.Testing.Activities;assembly=UiPath.Testing.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="IN: The Config (Assets) dictionary built by InitAllAssets in SetUp. Reads the fetched base URL value plus the credential asset name and Orchestrator folder by key - so nothing is hardcoded here and no config file is read in this workflow." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property sap2010:Annotation.AnnotationText="OUT: True when the Home Profile Icon is confirmed after login; False when the Login Error appears. Also asserted via Verify Expression, so a failed login stops the test." Name="out_LoginSuccessful" Type="OutArgument(x:Boolean)" />
+    <x:Property sap2010:Annotation.AnnotationText="OUT: Human-readable login outcome - the success note, or the captured Login Error text on failure." Name="out_LoginMessage" Type="OutArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>LoginToSalesforce_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="22">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="32">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Logs in to Salesforce through the UI using Object Repository targets.&#xA;Config (asset names, folder, base URL value) comes from the Config dictionary that InitAllAssets builds in SetUp - read by key, nothing hardcoded.&#xA;1. Get Credential (name + folder from Config) for username + secure password.&#xA;2. Open the browser at the base URL, type credentials, click Log In.&#xA;3. Race the Home 'Profile Icon' (success) against the 'Login Error' (failure) so we stop waiting as soon as either appears.&#xA;4. Verify Expression asserts login success (ContinueOnFailure=False) so a failed login stops the test." DisplayName="Login To Salesforce" sap:VirtualizedContainerService.HintSize="640,2000" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" sap2010:Annotation.AnnotationText="True when the Home Profile Icon is visible after login (login success indicator)." Name="ProfileVisible" />
+      <Variable x:TypeArguments="x:Boolean" sap2010:Annotation.AnnotationText="True when the Login Error element is visible after submit (login failure indicator)." Name="ErrorVisible" />
+      <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Text captured from the Login Error element when login fails." Name="LoginErrorText" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Login Start" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Starting Salesforce login...&quot;]" />
+    <uix:NApplicationCard DisplayName="Use Application/Browser - Salesforce Login" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="600,700" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="IfNotOpen" ScopeGuid="11111111-1111-1111-1111-111111111111" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do - Enter credentials" sap:VirtualizedContainerService.HintSize="460,560" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Salesforce username read from the credential asset. Declared in this narrow scope alongside the secure password." Name="Username" />
+              <Variable x:TypeArguments="ss:SecureString" sap2010:Annotation.AnnotationText="Salesforce password as a SecureString. Retrieved and consumed within this same scope (Type Secure Text) so it is never converted to String nor passed as an argument - respects analyzer rules ST-SEC-007/008/009." Name="SecurePassword" />
+            </Sequence.Variables>
+            <ui:GetRobotCredential AssetName="[in_Config(&quot;SalesForceCredentialAssetName&quot;).ToString]" CacheStrategy="None" DisplayName="Get Credential (Salesforce)" FolderPath="[in_Config(&quot;SalesForceAssetFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[SecurePassword]" Username="[Username]">
+              <ui:GetRobotCredential.TimeoutMS>
+                <InArgument x:TypeArguments="x:Int32" />
+              </ui:GetRobotCredential.TimeoutMS>
+            </ui:GetRobotCredential>
+            <uix:NTypeInto ActivateBefore="True" DisplayName="Type Username" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="11111111-1111-1111-1111-111111111111" Text="[Username]">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='username' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='username' tag='INPUT' type='email' class='input r4 wide mb16 mt8 username' aaname='Username' /&gt;" Guid="983a7e0f-7572-48f0-99c5-237539dd234e" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Login | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V4" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" DisplayName="Type Secure Password" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="11111111-1111-1111-1111-111111111111" SecureText="[SecurePassword]">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='password' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='password' tag='INPUT' type='password' class='input r4 wide mb16 mt8 password' aaname='Password' /&gt;" Guid="18d87755-1ca1-4547-b6b7-8d2d49805b03" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Login | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V4" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Log In" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="11111111-1111-1111-1111-111111111111">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='Login' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='Login' tag='INPUT' type='submit' class='button r4 wide primary' aaname='Log In' /&gt;" Guid="a4a56dee-d75b-4547-997a-7d0bcb9128ed" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Login | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V4" />
+              </uix:NClick.Target>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" Selector="&lt;html app='chrome.exe' title='Login | Salesforce' /&gt;" Url="[in_Config(&quot;SalesForceBaseUrl&quot;).ToString]" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <Parallel DisplayName="Detect Login Outcome (Profile Icon vs Login Error)" sap:VirtualizedContainerService.HintSize="600,700" sap2010:WorkflowViewState.IdRef="Parallel_1" CompletionCondition="[True]">
+      <Sequence DisplayName="Branch - Detect Success (Profile Icon)" sap:VirtualizedContainerService.HintSize="290,560" sap2010:WorkflowViewState.IdRef="Sequence_3">
+        <uix:NApplicationCard ContinueOnError="True" DisplayName="Attach - Salesforce Home" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="260,420" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" OpenMode="Never" ScopeGuid="22222222-2222-2222-2222-222222222222" Version="V2">
+          <uix:NApplicationCard.Body>
+            <ActivityAction x:TypeArguments="x:Object">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionDataHome" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Do - Wait Profile Icon" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <uix:NCheckState CheckVisibility="True" DisplayName="Check App State - Profile Icon Visible" Exists="[ProfileVisible]" HealingAgentBehavior="Disabled" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="22222222-2222-2222-2222-222222222222" Timeout="30">
+                  <uix:NCheckState.Target>
+                    <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/oneHeader:header/oneUserProfileCardTrigger:userProfileCardTrigger/auraIf/forceSocialPhoto:profileIcon/forceEntityIcon/uiImage/auraHtml:body' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/oneHeader:header/oneUserProfileCardTrigger:userProfileCardTrigger/auraIf/forceSocialPhoto:profileIcon/forceEntityIcon/uiImage/auraHtml:body' tag='SPAN' type='' class='uiImage' aaname='' /&gt;" Guid="a9dee1b9-a738-4a78-8b43-69660c2985bc" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Recently Viewed | Accounts | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V4" />
+                  </uix:NCheckState.Target>
+                </uix:NCheckState>
+              </Sequence>
+            </ActivityAction>
+          </uix:NApplicationCard.Body>
+          <uix:NApplicationCard.OCREngine>
+            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+              <ActivityFunc.Argument>
+                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+              </ActivityFunc.Argument>
+            </ActivityFunc>
+          </uix:NApplicationCard.OCREngine>
+          <uix:NApplicationCard.TargetApp>
+            <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" Selector="&lt;html app='chrome.exe' title='Recently Viewed | Accounts | Salesforce' /&gt;" />
+          </uix:NApplicationCard.TargetApp>
+        </uix:NApplicationCard>
+      </Sequence>
+      <Sequence DisplayName="Branch - Detect Failure (Login Error)" sap:VirtualizedContainerService.HintSize="290,560" sap2010:WorkflowViewState.IdRef="Sequence_5">
+        <uix:NApplicationCard ContinueOnError="True" DisplayName="Attach - Salesforce Login (error)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="260,420" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" OpenMode="Never" ScopeGuid="33333333-3333-3333-3333-333333333333" Version="V2">
+          <uix:NApplicationCard.Body>
+            <ActivityAction x:TypeArguments="x:Object">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionDataErr" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Do - Wait Login Error" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                <uix:NCheckState CheckVisibility="True" DisplayName="Check App State - Login Error Visible" Exists="[ErrorVisible]" HealingAgentBehavior="Disabled" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="33333333-3333-3333-3333-333333333333" Timeout="30">
+                  <uix:NCheckState.Target>
+                    <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='error' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl id='error' tag='DIV' type='' class='loginError' /&gt;" Guid="8257b34c-7c4a-4cdd-837a-e63f34d58527" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Login | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V4" />
+                  </uix:NCheckState.Target>
+                </uix:NCheckState>
+                <If Condition="[ErrorVisible]" DisplayName="If Error Visible" sap2010:WorkflowViewState.IdRef="If_1">
+                  <If.Then>
+                    <uix:NGetText DisplayName="Get Login Error Text" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="33333333-3333-3333-3333-333333333333">
+                      <uix:NGetText.Target>
+                        <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='error' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl id='error' tag='DIV' type='' class='loginError' /&gt;" Guid="3002f90b-4fd0-4937-b46f-e00fcd9294e0" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Login | Salesforce' /&gt;" SearchSteps="FuzzySelector" Version="V4" />
+                      </uix:NGetText.Target>
+                      <uix:NGetText.Text>
+                        <OutArgument x:TypeArguments="x:String">[LoginErrorText]</OutArgument>
+                      </uix:NGetText.Text>
+                    </uix:NGetText>
+                  </If.Then>
+                </If>
+              </Sequence>
+            </ActivityAction>
+          </uix:NApplicationCard.Body>
+          <uix:NApplicationCard.OCREngine>
+            <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+              <ActivityFunc.Argument>
+                <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+              </ActivityFunc.Argument>
+            </ActivityFunc>
+          </uix:NApplicationCard.OCREngine>
+          <uix:NApplicationCard.TargetApp>
+            <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" Selector="&lt;html app='chrome.exe' title='Login | Salesforce' /&gt;" />
+          </uix:NApplicationCard.TargetApp>
+        </uix:NApplicationCard>
+      </Sequence>
+    </Parallel>
+    <Assign DisplayName="Assign out_LoginSuccessful" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_LoginSuccessful]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[ProfileVisible]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign out_LoginMessage" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_LoginMessage]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(ProfileVisible, "Login successful - Profile Icon detected on Home.", "Login failed. " + If(String.IsNullOrEmpty(LoginErrorText), "Profile Icon not found and no login error text captured.", LoginErrorText))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log Login Outcome" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[out_LoginMessage]" />
+    <uta:VerifyExpression KeepScreenshots="{x:Null}" Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="Salesforce login should succeed (Profile Icon visible)" ContinueOnFailure="False" DisplayName="Verify Login Succeeded" Expression="[ProfileVisible]" sap:VirtualizedContainerService.HintSize="600,150" sap2010:WorkflowViewState.IdRef="VerifyExpression_1" OutputMessageFormat="Salesforce login verification. Result: {Result}." TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="False" />
+  </Sequence>
+</Activity>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="IczDa0dF1EOD0YSe7fg7zQ" Reference="awEdbEayaUSHyyCO1NB8QA/QN1sVsztWEyGdzxk562ogQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="orgfarm-d5a78d5aed-dev-ed.develop.lightning.force.com/lightning/o/Lead/new" ContentHash="Yk4yKJ6bYk6izUfoUwzMQg" DesignTimeRectangle="516, 317, 889, 25" DesignTimeScaleFactor="1" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexWorkspace/lafPageHost/oneRecordActionWrapper/oneRecordActionFlexipageWrapper/auraIf/auraIf/recordsLwcDetailPanelWrapper/auraIf/recordsModalLwcDetailPanelWrapper' tag='RECORDS-MODAL-LWC-DETAIL-PANEL-WRAPPER' /&gt;&lt;webctrl tag='H2' /&gt;" Guid="d0161ba4-3a75-4dbe-9749-32deda9df3e3" Reference="awEdbEayaUSHyyCO1NB8QA/QN1sVsztWEyGdzxk562ogQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.PointOffset>
+        <PointOffset />
+      </TargetAnchorable.PointOffset>
+      <imageRef attrName="InformativeScreenshot" originalValue="9a8d287ffc5085e59ffb26915b39482d.jpg" xmlns="">0biRKPOmgC0KHLmMiFnzgWg</imageRef>
+    </TargetAnchorable>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

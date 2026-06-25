@@ -1,0 +1,18 @@
+[
+	{
+		"Name": "SalesForceBaseUrl",
+		"Asset": "SalesForceBaseUrl",
+		"OrchestratorAssetFolder": "SFDC_Testing",
+		"Description": "Salesforce login base URL. Fetched from Orchestrator and stored as a value in the Config dictionary."
+	},
+	{
+		"Name": "SalesForceCredentialAssetName",
+		"Value": "SalesForceCredentials",
+		"Description": "Name of the Orchestrator credential asset for Salesforce. Literal setting; the credential value is fetched in the login workflow via Get Credential."
+	},
+	{
+		"Name": "SalesForceAssetFolder",
+		"Value": "SFDC_Testing",
+		"Description": "Orchestrator folder that holds the Salesforce assets. Literal setting."
+	}
+]

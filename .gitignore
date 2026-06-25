@@ -1,0 +1,25 @@
+# UiPath generated / local
+.local/
+.tmh/
+.settings/
+
+# Build output
+**/bin/
+**/obj/
+*.nupkg
+
+# Test results
+TestResults/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+
+################################################################################
+# Added by UiPath Studio
+# Prevent caching and local artifacts from being committed
+################################################################################
+.local
+################################################################################
+# End of UiPath Studio common ignores
+################################################################################

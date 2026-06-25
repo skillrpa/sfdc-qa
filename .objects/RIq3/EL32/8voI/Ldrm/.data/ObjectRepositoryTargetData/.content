@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="yWgzcW95wkup_HYm6xPzqQ" Reference="awEdbEayaUSHyyCO1NB8QA/Ldrm5pNLSE2Tige_YN4emw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="orgfarm-d5a78d5aed-dev-ed.develop.lightning.force.com/lightning/o/Lead/pipelineInspection" ContentHash="_faBP1pXJU-_Ykc4QNu6gA" DesignTimeRectangle="1755, 306, 59, 32" DesignTimeScaleFactor="1" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexSplitViewWrapper:splitViewWrapper/lafPageHost:pageHost/runtime_pipeline_inspectorPipelineInspectorHome/runtime_pipeline_inspectorActionsBar:actionsBar/auraIf/runtime_pipeline_inspectorActionsButtonGroup' tag='RUNTIME_PIPELINE_INSPECTOR-ACTIONS-BUTTON-GROUP' /&gt;&lt;webctrl tag='BUTTON' /&gt;" Guid="93ec51da-7d01-4553-8cd7-7f94f6a2ae89" Reference="awEdbEayaUSHyyCO1NB8QA/Ldrm5pNLSE2Tige_YN4emw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Lead Intelligence View | Leads | Salesforce' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.PointOffset>
+        <PointOffset />
+      </TargetAnchorable.PointOffset>
+      <imageRef attrName="InformativeScreenshot" originalValue="04ee539f47033c2ed2cb2a9e1fbe91e8.jpg" xmlns="">0sNr0E_pvnkGtGOIxwOsdPg</imageRef>
+    </TargetAnchorable>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

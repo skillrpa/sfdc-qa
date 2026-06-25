@@ -1,0 +1,17 @@
+﻿{
+  "Name": "Annual Revenue",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "zGoNxj-K7EeORQPYFrXMzA",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/zGoNxj-K7EeORQPYFrXMzA",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/8voI6RuNpkSbwn_QdCgCWg",
+  "Created": "2026-06-24T22:27:22.4180481Z",
+  "Updated": "2026-06-24T22:30:00.143175Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "UpdatedBy": [
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

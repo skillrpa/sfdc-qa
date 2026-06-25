@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Log In",
+  "Description": "Log In submit button on the Salesforce login page (webctrl id='Login'). Clicked to submit the login form.",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "fZFAEmkH9kKLqff-WfltMw",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/fZFAEmkH9kKLqff-WfltMw",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/_Sob-fdITUme-WpY1qAXWA",
+  "Created": "2026-06-24T19:44:24.9831928Z",
+  "Updated": "2026-06-24T19:44:24.9831928Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

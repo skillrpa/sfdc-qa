@@ -1,0 +1,17 @@
+﻿{
+  "Name": "Profile Icon",
+  "Description": "User Profile Icon in the Salesforce header (forceSocialPhoto:profileIcon). Visible only after a successful login - used as the login-success indicator.",
+  "Type": "Element",
+  "TaxonomyType": "Element",
+  "Id": "JdtsxcLd7kqXgy2ESQ3GNQ",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/JdtsxcLd7kqXgy2ESQ3GNQ",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/YUy8Fg7NzkmzSvbSP_iMUw",
+  "Created": "2026-06-24T19:57:43.2647446Z",
+  "Updated": "2026-06-24T19:58:15.2814698Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "UpdatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

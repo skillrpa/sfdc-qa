@@ -1,0 +1,14 @@
+﻿{
+  "Name": "No. of Employees",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "gkhkSG3Qwkye9p5p7Ue0XQ",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/gkhkSG3Qwkye9p5p7Ue0XQ",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/8voI6RuNpkSbwn_QdCgCWg",
+  "Created": "2026-06-24T22:30:00.4154399Z",
+  "Updated": "2026-06-24T22:30:00.4154399Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

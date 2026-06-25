@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Rating",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "q8PX27z4AkyDDKLQPorVFQ",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/q8PX27z4AkyDDKLQPorVFQ",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/8voI6RuNpkSbwn_QdCgCWg",
+  "Created": "2026-06-24T22:30:00.3808675Z",
+  "Updated": "2026-06-24T22:30:00.3808675Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

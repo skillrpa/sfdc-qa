@@ -1,0 +1,16 @@
+﻿{
+  "Name": "SalesForce Login Screen",
+  "Description": "Salesforce login page (window title 'Login | Salesforce'). Contains the username and password inputs, the Log In button, and the login error message banner.",
+  "Type": "Screen",
+  "Id": "_Sob-fdITUme-WpY1qAXWA",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/_Sob-fdITUme-WpY1qAXWA",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/EL32qfsGz02O-yqrt4EQfw",
+  "Created": "2026-06-24T19:43:31.5580858Z",
+  "Updated": "2026-06-24T19:43:39.0453104Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "UpdatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

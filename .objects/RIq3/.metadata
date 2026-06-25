@@ -1,0 +1,16 @@
+﻿{
+  "Name": "SalesForce Applciation",
+  "Description": "Salesforce Developer Edition org under test for the UC-01 Lead-to-Opportunity automation. Root application grouping all Salesforce Lightning screens and UI elements.",
+  "Type": "App",
+  "Id": "RIq3dA9220qbKhohXXFoTA",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/RIq3dA9220qbKhohXXFoTA",
+  "Created": "2026-06-24T19:42:56.1810751Z",
+  "Updated": "2026-06-24T22:29:59.979937Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "UpdatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

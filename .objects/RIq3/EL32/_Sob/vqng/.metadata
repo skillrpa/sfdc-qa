@@ -1,0 +1,17 @@
+﻿{
+  "Name": "Login Error",
+  "Description": "Login error message banner on the Salesforce login page (webctrl id='error'). Present when authentication fails - used as the login-failure indicator.",
+  "Type": "Element",
+  "TaxonomyType": "Text",
+  "Id": "vqngD1JHh0WtIOftkfImtQ",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/vqngD1JHh0WtIOftkfImtQ",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/_Sob-fdITUme-WpY1qAXWA",
+  "Created": "2026-06-24T19:59:01.6930601Z",
+  "Updated": "2026-06-24T19:59:22.1445758Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "UpdatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

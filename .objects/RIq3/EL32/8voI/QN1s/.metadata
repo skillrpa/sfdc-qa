@@ -1,0 +1,17 @@
+﻿{
+  "Name": "New Lead",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "QN1sVsztWEyGdzxk562ogQ",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/QN1sVsztWEyGdzxk562ogQ",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/8voI6RuNpkSbwn_QdCgCWg",
+  "Created": "2026-06-24T22:20:32.0276206Z",
+  "Updated": "2026-06-24T22:30:00.2669257Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "UpdatedBy": [
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

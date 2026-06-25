@@ -1,0 +1,16 @@
+﻿{
+  "Name": "LogOut",
+  "Type": "Element",
+  "TaxonomyType": "Link",
+  "Id": "HIiKay8W8EqemKKg0DBa-A",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/HIiKay8W8EqemKKg0DBa-A",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/YUy8Fg7NzkmzSvbSP_iMUw",
+  "Created": "2026-06-24T21:52:58.2707138Z",
+  "Updated": "2026-06-24T21:53:27.9318078Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "UpdatedBy": [
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

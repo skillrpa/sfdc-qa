@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Password",
+  "Description": "Password input field on the Salesforce login page (webctrl id='password'). Receives the secure password entered via Type Secure Text (SecureString).",
+  "Type": "Element",
+  "TaxonomyType": "Password",
+  "Id": "olfh7stBxUKh3UJC6QT5Dw",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/olfh7stBxUKh3UJC6QT5Dw",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/_Sob-fdITUme-WpY1qAXWA",
+  "Created": "2026-06-24T19:44:24.9468924Z",
+  "Updated": "2026-06-24T19:44:24.9468924Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

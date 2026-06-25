@@ -1,0 +1,15 @@
+﻿{
+  "Name": "SalesForce Leads Screen",
+  "Type": "Screen",
+  "Id": "8voI6RuNpkSbwn_QdCgCWg",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/8voI6RuNpkSbwn_QdCgCWg",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/EL32qfsGz02O-yqrt4EQfw",
+  "Created": "2026-06-24T22:18:49.1552436Z",
+  "Updated": "2026-06-24T22:29:59.9992956Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "UpdatedBy": [
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

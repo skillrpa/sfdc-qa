@@ -1,0 +1,16 @@
+﻿{
+  "Name": "SalesForce Home Screen",
+  "Description": "Salesforce Lightning landing page after successful login (Accounts list view, window title 'Recently Viewed | Accounts | Salesforce'). Contains the Profile Icon used to confirm login success.",
+  "Type": "Screen",
+  "Id": "YUy8Fg7NzkmzSvbSP_iMUw",
+  "Reference": "awEdbEayaUSHyyCO1NB8QA/YUy8Fg7NzkmzSvbSP_iMUw",
+  "ParentRef": "awEdbEayaUSHyyCO1NB8QA/EL32qfsGz02O-yqrt4EQfw",
+  "Created": "2026-06-24T19:57:28.6741238Z",
+  "Updated": "2026-06-24T19:57:34.5602031Z",
+  "CreatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ],
+  "UpdatedBy": [
+    "UiPath.Platform, Version=24.10.3.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
