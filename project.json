@@ -42,13 +42,13 @@
     },
     "fileInfoCollection": [
       {
-        "editingStatus": "InProgress",
-        "testCaseId": "f6508c0a-3cb1-4e9f-a3c3-4020d8188186",
+        "editingStatus": "Publishable",
+        "testCaseId": "44ab15e8-f51a-46fb-9803-b25564b350d3",
         "executionTemplatePath": ".templates\\TestFramework.xaml",
         "testCaseType": "TestCase",
         "executionTemplateType": "Local",
         "executionTemplateInvokeIsolated": false,
-        "fileName": "TestCase.xaml"
+        "fileName": "TC_01_01_LeadFormValidation.xaml"
       }
     ],
     "saveToCloud": false
