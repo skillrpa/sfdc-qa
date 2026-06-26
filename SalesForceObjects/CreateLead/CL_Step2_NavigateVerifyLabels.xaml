@@ -22,7 +22,7 @@
     </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
-    <scg:List x:TypeArguments="AssemblyReference" Capacity="17">
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="34">
       <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
       <AssemblyReference>mscorlib</AssemblyReference>
       <AssemblyReference>System</AssemblyReference>
@@ -40,9 +40,10 @@
       <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
       <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
       <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="TC-01-01 Step 2: Navigate Leads &gt; New and verify the mandatory field labels.&#xA;1. Attach to the logged-in Salesforce browser (Home screen left by SetUp/Login).&#xA;2. Navigate to {SalesForceBaseUrl}/lightning/o/Lead/pipelineInspection (base URL read from the Config dictionary).&#xA;3. Click New to open the New Lead form.&#xA;4. Validate the 'New Lead' label is rendered BEFORE checking fields, then confirm the '*Last Name' and '*Company' mandatory labels exist.&#xA;All UI checks are kept inside the Use Application/Browser container; Verify Expression asserts all three labels were found." DisplayName="CL Step 2 - Navigate and Verify Mandatory Labels" sap:VirtualizedContainerService.HintSize="640,1200" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="TC-01-01 Step 2: Navigate Leads &gt; New and verify the mandatory field labels.&#xA;1. Attach to the logged-in Salesforce browser (Home screen left by SetUp/Login).&#xA;2. Navigate to {SalesForceBaseUrl}/lightning/o/Lead/pipelineInspection (base URL read from the Config dictionary).&#xA;3. Click New to open the New Lead form.&#xA;4. Validate the 'New Lead' label is rendered BEFORE checking fields, then confirm the '*Last Name' and '*Company' mandatory labels exist.&#xA;All UI checks are kept inside the Use Application/Browser container; Verify Expression asserts all three labels were found." DisplayName="CL Step 2 - Navigate and Verify Mandatory Labels" sap:VirtualizedContainerService.HintSize="1446,2991" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" sap2010:Annotation.AnnotationText="True when the 'New Lead' form title label is visible after clicking New (form-rendered indicator)." Name="NewLeadVisible" />
       <Variable x:TypeArguments="x:Boolean" sap2010:Annotation.AnnotationText="True when the mandatory '*Last Name' label is present on the New Lead form." Name="LastNameLabelVisible" />
@@ -54,40 +55,113 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Step 2 Start" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;TC-01-01 Step 2: Navigating to Leads and opening the New Lead form...&quot;]" />
-    <uix:NApplicationCard CloseMode="Never" DisplayName="Use Application/Browser - Salesforce (Attach)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="600,800" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Never" ScopeGuid="22000000-0000-0000-0000-000000000002" Version="V2">
+    <ui:LogMessage DisplayName="Log Step 2 Start" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;TC-01-01 Step 2: Navigating to Leads and opening the New Lead form...&quot;]" />
+    <uix:NApplicationCard CloseMode="Never" DisplayName="Use Application/Browser - Salesforce (Attach)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="524,2427" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Never" ScopeGuid="22000000-0000-0000-0000-000000000002" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do - Navigate and verify labels" sap:VirtualizedContainerService.HintSize="460,640" sap2010:WorkflowViewState.IdRef="Sequence_2">
-            <uix:NGoToUrl DisplayName="Go to Lead pipelineInspection" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" Url="[in_Config(&quot;SalesForceBaseUrl&quot;).ToString.TrimEnd(&quot;/&quot;c) &amp; &quot;/lightning/o/Lead/pipelineInspection&quot;]" Version="V5" />
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click New" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="22000000-0000-0000-0000-000000000002">
+          <Sequence DisplayName="Do - Navigate and verify labels" sap:VirtualizedContainerService.HintSize="522,2223" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NGoToUrl DisplayName="Go to Lead pipelineInspection" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="22000000-0000-0000-0000-000000000002" Url="[in_Config(&quot;SalesForceBaseUrl&quot;).ToString.TrimEnd(&quot;/&quot;c) &amp; &quot;/lightning/o/Lead/pipelineInspection&quot;]" Version="V5" />
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click New" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="488,194" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="22000000-0000-0000-0000-000000000002">
               <uix:NClick.Target>
                 <uix:TargetAnchorable DesignTimeRectangle="1755, 306, 59, 32" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexSplitViewWrapper:splitViewWrapper/lafPageHost:pageHost/runtime_pipeline_inspectorPipelineInspectorHome/runtime_pipeline_inspectorActionsBar:actionsBar/auraIf/runtime_pipeline_inspectorActionsButtonGroup' tag='RUNTIME_PIPELINE_INSPECTOR-ACTIONS-BUTTON-GROUP' /&gt;&lt;webctrl tag='BUTTON' /&gt;" Guid="22000000-0000-0000-0000-0000000000a1" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Lead Intelligence View | Leads | Salesforce' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NCheckState CheckVisibility="True" DisplayName="Check App State - New Lead label visible" Exists="[NewLeadVisible]" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="22000000-0000-0000-0000-000000000002" Timeout="30">
+            <uix:NCheckState CheckVisibility="True" DisplayName="Check App State - New Lead label visible" Exists="[NewLeadVisible]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="488,525" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="22000000-0000-0000-0000-000000000002" Timeout="30">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
               <uix:NCheckState.Target>
                 <uix:TargetAnchorable DesignTimeRectangle="516, 317, 889, 25" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexWorkspace/lafPageHost/oneRecordActionWrapper/oneRecordActionFlexipageWrapper/auraIf/auraIf/recordsLwcDetailPanelWrapper/auraIf/recordsModalLwcDetailPanelWrapper' tag='RECORDS-MODAL-LWC-DETAIL-PANEL-WRAPPER' /&gt;&lt;webctrl tag='H2' /&gt;" Guid="22000000-0000-0000-0000-0000000000a2" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NCheckState.Target>
             </uix:NCheckState>
-            <If Condition="[NewLeadVisible]" DisplayName="If New Lead form rendered" sap2010:WorkflowViewState.IdRef="If_1">
+            <If Condition="[NewLeadVisible]" DisplayName="If New Lead form rendered" sap:VirtualizedContainerService.HintSize="488,1321" sap2010:WorkflowViewState.IdRef="If_1">
               <If.Then>
-                <Sequence DisplayName="Then - Check mandatory labels" sap2010:WorkflowViewState.IdRef="Sequence_3">
-                  <uix:NCheckState CheckVisibility="True" DisplayName="Check App State - *Last Name label exists" Exists="[LastNameLabelVisible]" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="22000000-0000-0000-0000-000000000002" Timeout="15">
+                <Sequence DisplayName="Then - Check mandatory labels" sap:VirtualizedContainerService.HintSize="486,1101" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NCheckState CheckVisibility="True" DisplayName="Check App State - *Last Name label exists" Exists="[LastNameLabelVisible]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,525" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="22000000-0000-0000-0000-000000000002" Timeout="15">
+                    <uix:NCheckState.IfExists>
+                      <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </uix:NCheckState.IfExists>
+                    <uix:NCheckState.IfNotExists>
+                      <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </uix:NCheckState.IfNotExists>
                     <uix:NCheckState.Target>
                       <uix:TargetAnchorable DesignTimeRectangle="542, 616, 73, 18" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexWorkspace/lafPageHost/oneRecordActionWrapper/oneRecordActionFlexipageWrapper/auraIf/auraIf/recordsLwcDetailPanelWrapper/auraIf/recordsModalLwcDetailPanelWrapper' tag='RECORDS-MODAL-LWC-DETAIL-PANEL-WRAPPER' /&gt;&lt;webctrl aaname='Last Name' tag='LABEL' /&gt;" Guid="22000000-0000-0000-0000-0000000000a3" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                     </uix:NCheckState.Target>
                   </uix:NCheckState>
-                  <uix:NCheckState CheckVisibility="True" DisplayName="Check App State - *Company label exists" Exists="[CompanyLabelVisible]" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NCheckState_3" ScopeIdentifier="22000000-0000-0000-0000-000000000002" Timeout="15">
+                  <uix:NCheckState CheckVisibility="True" DisplayName="Check App State - *Company label exists" Exists="[CompanyLabelVisible]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="452,516" sap2010:WorkflowViewState.IdRef="NCheckState_3" ScopeIdentifier="22000000-0000-0000-0000-000000000002" Timeout="15">
+                    <uix:NCheckState.IfExists>
+                      <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </uix:NCheckState.IfExists>
+                    <uix:NCheckState.IfNotExists>
+                      <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </uix:NCheckState.IfNotExists>
                     <uix:NCheckState.Target>
                       <uix:TargetAnchorable DesignTimeRectangle="542, 682, 68, 22" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexWorkspaceManager/navexWorkspace/lafPageHost/oneRecordActionWrapper/oneRecordActionFlexipageWrapper/auraIf/auraIf/recordsLwcDetailPanelWrapper/auraIf/recordsModalLwcDetailPanelWrapper' tag='RECORDS-MODAL-LWC-DETAIL-PANEL-WRAPPER' /&gt;&lt;webctrl aaname='Company' tag='LABEL' /&gt;" Guid="22000000-0000-0000-0000-0000000000a4" ScopeSelectorArgument="&lt;html app='chrome.exe' title='New Lead | Salesforce' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
                     </uix:NCheckState.Target>
                   </uix:NCheckState>
                 </Sequence>
               </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,90" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </If.Else>
             </If>
           </Sequence>
         </ActivityAction>
@@ -103,7 +177,7 @@
         <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" Selector="&lt;html app='chrome.exe' title='Recently Viewed | Accounts | Salesforce' /&gt;" Url="[in_Config(&quot;SalesForceBaseUrl&quot;).ToString]" />
       </uix:NApplicationCard.TargetApp>
     </uix:NApplicationCard>
-    <ui:LogMessage DisplayName="Log Label Check Result" sap:VirtualizedContainerService.HintSize="600,100" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;New Lead rendered=&quot; &amp; NewLeadVisible.ToString &amp; &quot;; Last Name label=&quot; &amp; LastNameLabelVisible.ToString &amp; &quot;; Company label=&quot; &amp; CompanyLabelVisible.ToString]" />
-    <uta:VerifyExpression KeepScreenshots="{x:Null}" Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="New Lead form should render with Last Name and Company mandatory labels" ContinueOnFailure="False" DisplayName="Verify Mandatory Labels Present" Expression="[NewLeadVisible AndAlso LastNameLabelVisible AndAlso CompanyLabelVisible]" sap:VirtualizedContainerService.HintSize="600,150" sap2010:WorkflowViewState.IdRef="VerifyExpression_1" OutputMessageFormat="New Lead mandatory-label verification. Result: {Result}." TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="False" />
+    <ui:LogMessage DisplayName="Log Label Check Result" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;New Lead rendered=&quot; &amp; NewLeadVisible.ToString &amp; &quot;; Last Name label=&quot; &amp; LastNameLabelVisible.ToString &amp; &quot;; Company label=&quot; &amp; CompanyLabelVisible.ToString]" />
+    <uta:VerifyExpression KeepScreenshots="{x:Null}" Result="{x:Null}" ScreenshotsPath="{x:Null}" AlternativeVerificationTitle="New Lead form should render with Last Name and Company mandatory labels" ContinueOnFailure="False" DisplayName="Verify Mandatory Labels Present" Expression="[NewLeadVisible AndAlso LastNameLabelVisible AndAlso CompanyLabelVisible]" sap:VirtualizedContainerService.HintSize="524,114" sap2010:WorkflowViewState.IdRef="VerifyExpression_1" OutputMessageFormat="New Lead mandatory-label verification. Result: {Result}." TakeScreenshotInCaseOfFailingAssertion="True" TakeScreenshotInCaseOfSucceedingAssertion="False" />
   </Sequence>
 </Activity>
